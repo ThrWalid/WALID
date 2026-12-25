@@ -5,7 +5,7 @@
 body{margin:0;background:radial-gradient(ellipse at 50% 38%,#54042c 0,#210112 32%,#080006 65%,black);overflow:hidden}
 canvas{display:block;width:100vw;height:100dvh;cursor:pointer}
 </style>
-<canvas aria-label="A sparkling bouquet of pink roses. Tap to bloom again." tabindex="0"></canvas>
+<canvas aria-label="A sparkling bouquet of pink and purple roses. Tap to bloom again." tabindex="0"></canvas>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
 const rand=Math.random, sin=Math.sin,cos=Math.cos, tau=2*Math.PI
@@ -46,7 +46,10 @@ const base=layer(()=>{
  }
  }
 })
-const roses=flowers.map(([x,y,r,tilt])=>layer(()=>{
+const roses=flowers.map(([x,y,r,tilt],index)=>layer(()=>{
+ const [core,shadow,rim,light,mid,dark]=[0,5,6].includes(index)
+  ? ['#660ea5','#30044f','#eed2ff','#c078ff','#9031da','#610b98']
+  : ['#970039','#500021','#ffacda','#ff398a','#db075d','#94063e']
  g.translate(x,y);g.rotate(tilt);g.scale(r,r*.71)
  for(let i=31;i>=0;i--){
  let a=i*2.4,R=.12+.91*(i/31)**.8
@@ -57,12 +60,12 @@ const roses=flowers.map(([x,y,r,tilt])=>layer(()=>{
  }
  g.beginPath()
  for(let v of [1,0])for(let j=-50;j<=50;j++)g.lineTo(...point((v?j:-j)/50,v))
- g.closePath();g.fillStyle=i<7?'#970039':'#500021';g.fill()
+ g.closePath();g.fillStyle=i<7?core:shadow;g.fill()
  for(let j=0;j<1100*R;j++){
  let u=rand()*2-1,v=j%5?rand():1-rand()*.045
  let [p,q]=point(u,v)
  g.globalAlpha=.23+rand()*.76
- g.fillStyle=v>.96?'#ffacda':v>.72?'#ff398a':v>.42?'#db075d':'#94063e'
+ g.fillStyle=v>.96?rim:v>.72?light:v>.42?mid:dark
  g.fillRect(p,q,(.5+rand()*1.25)/r,(.7+rand()*1.4)/r)
  }
  g.globalAlpha=1
